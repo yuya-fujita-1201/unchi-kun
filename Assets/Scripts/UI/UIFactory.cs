@@ -64,8 +64,7 @@ namespace Unchikun.UI
             tmp.color = color;
             tmp.alignment = align;
             tmp.fontStyle = FontStyles.Bold;
-            tmp.outlineColor = Unchikun.Core.ColorPalette.Outline;
-            tmp.outlineWidth = 0.25f;
+            TrySetOutline(tmp, 0.25f);
             tmp.textWrappingMode = TextWrappingModes.Normal;
             return tmp;
         }
@@ -100,13 +99,26 @@ namespace Unchikun.UI
             tmp.fontSize = Mathf.Min(size.y * 0.45f, 72f);
             tmp.alignment = TextAlignmentOptions.Center;
             tmp.fontStyle = FontStyles.Bold;
-            tmp.outlineColor = Unchikun.Core.ColorPalette.Outline;
-            tmp.outlineWidth = 0.2f;
+            TrySetOutline(tmp, 0.2f);
 
             var shadow = go.AddComponent<Shadow>();
             shadow.effectColor = Unchikun.Core.ColorPalette.Outline;
             shadow.effectDistance = new Vector2(0, -6f);
             return btn;
+        }
+
+        /// <summary>
+        /// Sets the TMP outline color/width only when a font material is available.
+        /// TMP tries to clone fontSharedMaterial on outlineColor assignment; if the
+        /// project hasn't imported TMP Essential Resources yet, that material is null
+        /// and Material(..) throws ArgumentNullException.
+        /// </summary>
+        private static void TrySetOutline(TextMeshProUGUI tmp, float width)
+        {
+            if (tmp == null) return;
+            if (tmp.fontSharedMaterial == null) return;
+            tmp.outlineColor = Unchikun.Core.ColorPalette.Outline;
+            tmp.outlineWidth = width;
         }
     }
 }

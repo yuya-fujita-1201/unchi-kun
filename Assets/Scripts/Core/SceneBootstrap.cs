@@ -18,9 +18,27 @@ namespace Unchikun.Core
             EnsureComponent<GameManager>("GameManager");
             EnsureComponent<AudioManager>("AudioManager");
             EnsureComponent<InputReader>("InputReader");
+            EnsureMainCamera();
             var router = EnsureComponent<SceneRouter>("SceneRouter");
 
             router.GoToTitle();
+        }
+
+        private void EnsureMainCamera()
+        {
+            if (Camera.main != null) return;
+            var go = new GameObject("Main Camera");
+            go.tag = "MainCamera";
+            go.transform.position = new Vector3(0, 0, -10);
+            var cam = go.AddComponent<Camera>();
+            cam.orthographic = true;
+            cam.orthographicSize = 6.5f;
+            cam.clearFlags = CameraClearFlags.SolidColor;
+            cam.backgroundColor = ColorPalette.SkyBottom;
+            cam.nearClipPlane = -20f;
+            cam.farClipPlane = 100f;
+            go.AddComponent<AudioListener>();
+            DontDestroyOnLoad(go);
         }
 
         private T EnsureComponent<T>(string objName) where T : Component
