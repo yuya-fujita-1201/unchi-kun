@@ -24,6 +24,12 @@ namespace Unchikun.Editor
         private static void Ensure()
         {
             if (AssetDatabase.IsValidFolder(MarkerFolder)) return;
+            if (EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.isPlaying)
+            {
+                // Can't import packages while Playing; try again when Play stops.
+                EditorApplication.playModeStateChanged += OnPlayModeChanged;
+                return;
+            }
 
             string path = FindPackageResource();
             if (path == null)
@@ -34,6 +40,15 @@ namespace Unchikun.Editor
 
             Debug.Log($"[Unchikun] Importing TMP Essential Resources from {path}");
             AssetDatabase.ImportPackage(path, false);
+        }
+
+        private static void OnPlayModeChanged(PlayModeStateChange change)
+        {
+            if (change == PlayModeStateChange.EnteredEditMode)
+            {
+                EditorApplication.playModeStateChanged -= OnPlayModeChanged;
+                EditorApplication.delayCall += Ensure;
+            }
         }
 
         private static string FindPackageResource()
