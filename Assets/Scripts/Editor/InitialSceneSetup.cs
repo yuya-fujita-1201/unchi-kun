@@ -47,6 +47,18 @@ namespace Unchikun.Editor
             }
 
             RegisterInBuildSettings();
+
+            if (!Application.isBatchMode && !EditorApplication.isPlayingOrWillChangePlaymode)
+            {
+                var active = EditorSceneManager.GetActiveScene();
+                if (string.IsNullOrEmpty(active.path) ||
+                    active.name.StartsWith("Untitled") ||
+                    active.name == "SampleScene")
+                {
+                    EditorSceneManager.OpenScene(BootstrapPath, OpenSceneMode.Single);
+                    Debug.Log("[Unchikun] Bootstrap.unity opened automatically.");
+                }
+            }
         }
 
         private static void RegisterInBuildSettings()
