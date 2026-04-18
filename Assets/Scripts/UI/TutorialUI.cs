@@ -18,8 +18,7 @@ namespace Unchikun.UI
         {
             var canvas = UIFactory.CreateCanvas("TutorialCanvas", transform, sortOrder: 5);
 
-            UIFactory.CreatePanel(canvas.transform, new Vector2(1920, 1080), Vector2.zero,
-                new Vector2(0.5f, 0.5f), new Color(0.53f, 0.86f, 1f, 1f));
+            UIFactory.CreateFullScreenPanel(canvas.transform, new Color(0.53f, 0.86f, 1f, 1f));
 
             UIFactory.CreateText(canvas.transform, "あそびかた", 110, ColorPalette.Outline,
                 new Vector2(0.5f, 1f), new Vector2(0, -140), new Vector2(1200, 150));

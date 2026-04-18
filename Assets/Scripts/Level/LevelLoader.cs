@@ -49,29 +49,18 @@ namespace Unchikun.Level
 
         private void BuildBackground(int width, int height)
         {
-            // Sky gradient as two stretched quads
             var bgRoot = new GameObject("Background");
             bgRoot.transform.SetParent(transform);
 
-            var sky = new GameObject("SkyTop");
-            sky.transform.SetParent(bgRoot.transform);
-            sky.transform.position = new Vector3(width * 0.5f, height * 0.75f, 10f);
-            var sr = sky.AddComponent<SpriteRenderer>();
-            sr.sprite = SpriteFactory.Solid(4, 4, ColorPalette.SkyTop);
-            sr.drawMode = SpriteDrawMode.Tiled;
-            sr.size = new Vector2(width, height * 0.5f);
-            sr.sortingOrder = -30;
+            BuildSkyQuad(bgRoot.transform, "SkyTop",
+                new Vector3(width * 0.5f, height * 0.75f, 10f),
+                new Vector3(width, height * 0.5f, 1f),
+                ColorPalette.SkyTop, -30);
+            BuildSkyQuad(bgRoot.transform, "SkyBottom",
+                new Vector3(width * 0.5f, height * 0.25f, 10f),
+                new Vector3(width, height * 0.5f, 1f),
+                ColorPalette.SkyBottom, -29);
 
-            var sky2 = new GameObject("SkyBottom");
-            sky2.transform.SetParent(bgRoot.transform);
-            sky2.transform.position = new Vector3(width * 0.5f, height * 0.25f, 10f);
-            var sr2 = sky2.AddComponent<SpriteRenderer>();
-            sr2.sprite = SpriteFactory.Solid(4, 4, ColorPalette.SkyBottom);
-            sr2.drawMode = SpriteDrawMode.Tiled;
-            sr2.size = new Vector2(width, height * 0.5f);
-            sr2.sortingOrder = -29;
-
-            // Sun
             var sun = new GameObject("Sun");
             sun.transform.SetParent(bgRoot.transform);
             sun.transform.position = new Vector3(4f, height - 2.5f, 5f);
@@ -79,6 +68,18 @@ namespace Unchikun.Level
             sunSr.sprite = SpriteFactory.Sun();
             sunSr.sortingOrder = -25;
             sun.AddComponent<SpinRotation>().speed = 12f;
+        }
+
+        private static void BuildSkyQuad(Transform parent, string name, Vector3 pos, Vector3 scale, Color color, int order)
+        {
+            var go = new GameObject(name);
+            go.transform.SetParent(parent);
+            go.transform.position = pos;
+            go.transform.localScale = scale;
+            var sr = go.AddComponent<SpriteRenderer>();
+            sr.sprite = SpriteFactory.SolidUnit(color);
+            sr.drawMode = SpriteDrawMode.Simple;
+            sr.sortingOrder = order;
         }
 
         private void BuildForeground(List<string> lines, int width, int height)
@@ -123,8 +124,7 @@ namespace Unchikun.Level
 
         private void SpawnGround(Transform p, float x, float y)
         {
-            var go = CreateTile("Ground", p, x, y, SpriteFactory.Ground(), addCollider: true, isPlatform: true);
-            go.tag = "Ground";
+            CreateTile("Ground", p, x, y, SpriteFactory.Ground(), addCollider: true, isPlatform: true);
         }
 
         private void SpawnBrick(Transform p, float x, float y)
@@ -195,6 +195,7 @@ namespace Unchikun.Level
         private void SpawnPlayer(float x, float y)
         {
             var go = new GameObject("Player");
+            go.transform.SetParent(transform);
             go.transform.position = new Vector3(x, y, 0f);
             var sr = go.AddComponent<SpriteRenderer>();
             sr.sortingOrder = 5;
@@ -297,6 +298,7 @@ namespace Unchikun.Level
             follow.FixedY = _worldHeight * 0.5f;
             follow.LeftOffset = camera.orthographicSize * (2f * GameConfig.CameraLeftOffsetRatio) * ((float)GameConfig.LogicalWidth / GameConfig.LogicalHeight);
             follow.Lerp = GameConfig.CameraFollowLerp;
+            follow.enabled = true;
         }
     }
 

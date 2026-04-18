@@ -31,6 +31,20 @@ namespace Unchikun.UI
             go.AddComponent<StandaloneInputModule>();
         }
 
+        public static RectTransform CreateFullScreenPanel(Transform parent, Color color)
+        {
+            var go = new GameObject("FullScreenPanel", typeof(RectTransform));
+            go.transform.SetParent(parent, false);
+            var rt = go.GetComponent<RectTransform>();
+            rt.anchorMin = Vector2.zero;
+            rt.anchorMax = Vector2.one;
+            rt.offsetMin = Vector2.zero;
+            rt.offsetMax = Vector2.zero;
+            var img = go.AddComponent<Image>();
+            img.color = color;
+            return rt;
+        }
+
         public static RectTransform CreatePanel(Transform parent, Vector2 size, Vector2 anchoredPos,
             Vector2 anchor, Color color)
         {

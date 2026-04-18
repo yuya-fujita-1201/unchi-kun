@@ -10,6 +10,8 @@ namespace Unchikun.UI
         {
             var canvas = UIFactory.CreateCanvas("TitleCanvas", transform, sortOrder: 5);
 
+            UIFactory.CreateFullScreenPanel(canvas.transform, new Color(0.56f, 0.86f, 1f, 1f));
+
             // Background bands (Switch-style)
             var left = UIFactory.CreatePanel(canvas.transform, new Vector2(400, 1080),
                 new Vector2(200, 0), new Vector2(0f, 0.5f), ColorPalette.JoyConLeft);

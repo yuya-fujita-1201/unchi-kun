@@ -48,6 +48,8 @@ namespace Unchikun.Core
             Current = state;
             _goalCelebration = false;
 
+            if (state != GameState.Game) ResetCameraToDefault();
+
             var root = new GameObject($"Scene_{state}");
             _currentRoot = root;
 
@@ -106,6 +108,18 @@ namespace Unchikun.Core
         {
             yield return new WaitForSeconds(wait);
             SwitchTo(next);
+        }
+
+        private void ResetCameraToDefault()
+        {
+            var cam = Camera.main;
+            if (cam == null) return;
+            var follow = cam.GetComponent<Unchikun.Level.CameraFollow>();
+            if (follow != null) follow.enabled = false;
+            cam.transform.position = new Vector3(0, 0, -10f);
+            cam.orthographic = true;
+            cam.orthographicSize = 6.5f;
+            cam.backgroundColor = ColorPalette.SkyBottom;
         }
     }
 }

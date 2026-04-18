@@ -232,6 +232,12 @@ namespace Unchikun.Core
             FillRect(tex, 0, 0, w, h, color);
         });
 
+        /// <summary>1×1 unit solid sprite (48×48 px at PPU). Scale it with transform to cover any area without 9-slice.</summary>
+        public static Sprite SolidUnit(Color color) => Get($"solid-unit-{(uint)color.GetHashCode()}", PPU, PPU, tex =>
+        {
+            FillRect(tex, 0, 0, PPU, PPU, color);
+        });
+
         public static Sprite SolidOutlined(int w, int h, Color fill, Color outline, int thick = 3) =>
             Get($"solid-ol-{w}x{h}-{(uint)fill.GetHashCode()}-{(uint)outline.GetHashCode()}", w, h, tex =>
             {

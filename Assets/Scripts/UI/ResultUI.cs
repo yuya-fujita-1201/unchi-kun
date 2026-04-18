@@ -12,8 +12,7 @@ namespace Unchikun.UI
             var canvas = UIFactory.CreateCanvas("ResultCanvas", transform, sortOrder: 5);
 
             var bg = IsWin ? new Color(1f, 0.94f, 0.6f, 1f) : new Color(0.25f, 0.25f, 0.3f, 1f);
-            UIFactory.CreatePanel(canvas.transform, new Vector2(1920, 1080), Vector2.zero,
-                new Vector2(0.5f, 0.5f), bg);
+            UIFactory.CreateFullScreenPanel(canvas.transform, bg);
 
             string title = IsWin ? "ステージ クリア！" : "ゲームオーバー";
             Color titleColor = IsWin ? ColorPalette.AccentRed : ColorPalette.AccentYellow;
